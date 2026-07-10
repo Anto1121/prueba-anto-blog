@@ -1,0 +1,50 @@
+{% extends 'blog/base.html' %}
+
+
+{% block titulo %}
+Eliminar Producto
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h3>
+                ¿Seguro que quieres eliminar este producto?
+            </h3>
+
+
+            <p>
+                {{ object.nombre }}
+            </p>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <button type="submit" class="btn btn-danger">
+                    Sí, eliminar
+                </button>
+
+
+                <a href="{% url 'lista_productos' %}" 
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

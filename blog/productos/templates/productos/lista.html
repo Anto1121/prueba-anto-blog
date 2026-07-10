@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuestros Productos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; color: #333; }
+        h1 { color: #2c3e50; }
+        .producto-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .precio { font-weight: bold; color: #27ae60; font-size: 1.2em; }
+        .volver { display: inline-block; margin-top: 20px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Catálogo de Productos Integrado</h1>
+    <p>Bienvenido a la sección de productos fusionada desde Node.js a Django.</p>
+
+    {% if productos %}
+        {% for producto in productos %}
+            <div class="producto-card">
+                <h2>{{ producto.nombre }}</h2>
+                <p>{{ producto.descripcion }}</p>
+                <p class="precio">${{ producto.precio }}</p>
+                <p>Stock disponible: {{ producto.stock }} unidades</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Aún no hay productos en el catálogo. ¡Puedes agregarlos desde el panel de administración de Django!</p>
+    {% endif %}
+
+    <a href="/" class="volver">← Volver al Inicio del Blog</a>
+</body>
+</html>

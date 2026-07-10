@@ -1,0 +1,52 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}
+Nuevo Producto
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">
+                Crear Producto
+            </h3>
+        </div>
+
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+
+
+                <button type="submit" class="btn btn-success">
+                    💾 Guardar Producto
+                </button>
+
+
+                <a href="{% url 'lista_productos' %}" 
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
