@@ -1,50 +1,54 @@
 {% extends 'blog/base.html' %}
 
+
 {% block titulo %}
-Nuevo Producto
+Agregar Producto
 {% endblock %}
+
 
 
 {% block contenido %}
 
+
 <div class="container mt-4">
 
-    <div class="card shadow">
 
-        <div class="card-header bg-success text-white">
-            <h3 class="mb-0">
-                Crear Producto
-            </h3>
-        </div>
+<h1 class="mb-4">
+    Agregar producto tecnológico
+</h1>
 
 
-        <div class="card-body">
 
-            <form method="POST">
+<form method="POST">
 
-                {% csrf_token %}
-
-
-                <div class="mb-3">
-                    {{ form.as_p }}
-                </div>
+    {% csrf_token %}
 
 
-                <button type="submit" class="btn btn-success">
-                    💾 Guardar Producto
-                </button>
+    {{ form.as_p }}
 
 
-                <a href="{% url 'lista_productos' %}" 
-                   class="btn btn-secondary">
-                    Cancelar
-                </a>
 
-            </form>
+    <button 
+        type="submit" 
+        class="btn btn-success">
 
-        </div>
+        Guardar producto
 
-    </div>
+    </button>
+
+
+
+    <a href="{% url 'lista_productos' %}" 
+       class="btn btn-secondary">
+
+        Cancelar
+
+    </a>
+
+
+</form>
+
+
 
 </div>
 
